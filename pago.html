@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finalizar Compra | Lobos Tae Kwon Do &amp; Pro Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/logo-lobos.svg" alt="Lobos Tae Kwon Do Logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">LOBOS <span class="brand-hanja">跆拳道</span></div>
+          <div class="brand-subtitle">TAE KWON DO &amp; PRO SHOP</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Menú principal">
+        <a href="index.html" class="nav-link">INICIO</a>
+        <a href="tienda.html" class="nav-link active">TIENDA</a>
+        <a href="index.html#horarios" class="nav-link">HORARIOS</a>
+        <a href="index.html#contacto" class="nav-link">CONTACTO</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cart aria-label="Abrir carrito">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" data-cart-badge>0</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn-dark" data-account-btn aria-label="Cuenta de alumno">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BREADCRUMB & SSL BADGE -->
+    <div class="checkout-top-bar">
+      <div class="detail-breadcrumb">
+        <a href="tienda.html">TIENDA PRO SHOP</a> /
+        <button type="button" data-open-cart style="font:inherit; letter-spacing:inherit; text-transform:inherit;">CARRITO</button> /
+        <strong style="color: var(--ink-primary);">FINALIZAR COMPRA</strong>
+      </div>
+      <span class="eyebrow-pill">
+        <span class="dot"></span>
+        CONEXIÓN BANCARIA CIFRADA 256-BIT
+      </span>
+    </div>
+
+    <!-- PASOS -->
+    <div class="steps-bar">
+      <div class="step-box completed">
+        <div class="step-badge">✓</div>
+        <div>
+          <div class="step-label">PASO 1 • COMPLETADO</div>
+          <div class="step-title">Contacto y Envío</div>
+        </div>
+      </div>
+      <div class="step-box active">
+        <div class="step-badge">2</div>
+        <div>
+          <div class="step-label">PASO 2 • EN PROCESO 🔒</div>
+          <div class="step-title">Método de Pago Seguro</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL CHECKOUT -->
+    <div class="checkout-grid">
+      <!-- COLUMNA IZQUIERDA: ENTREGA + TARJETA -->
+      <div>
+        <!-- INFORMACION DE ENTREGA -->
+        <section class="checkout-card">
+          <div class="checkout-card-header">
+            <div class="checkout-card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+              <h2>Información de Entrega</h2>
+            </div>
+            <button type="button" id="toggleDeliveryEditBtn" style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; color:var(--crimson); text-decoration:underline;">
+              MODIFICAR
+            </button>
+          </div>
+
+          <div class="delivery-grid" id="deliveryReadView">
+            <div class="delivery-field-box">
+              <span class="field-micro-label">NOMBRE DEL ATLETA / TITULAR</span>
+              <div class="field-value" id="delivNameVal"></div>
+            </div>
+            <div class="delivery-field-box">
+              <span class="field-micro-label">CORREO ELECTRÓNICO</span>
+              <div class="field-value" id="delivEmailVal"></div>
+            </div>
+            <div class="delivery-field-box">
+              <span class="field-micro-label">TELÉFONO DE NOTIFICACIÓN</span>
+              <div class="field-value" id="delivPhoneVal"></div>
+            </div>
+            <div class="delivery-field-box">
+              <span class="field-micro-label">TIPO DE DESTINO</span>
+              <div class="field-value" style="color: var(--crimson);" id="delivTypeVal"></div>
+            </div>
+            <div class="delivery-field-box full">
+              <span class="field-micro-label">DIRECCIÓN COMPLETA DE ENVÍO</span>
+              <div class="field-value" id="delivAddressVal"></div>
+            </div>
+            <div class="delivery-field-box full">
+              <span class="field-micro-label">INSTRUCCIONES DE RECEPCIÓN</span>
+              <div class="field-value" style="font-weight: 500; color: var(--ink-secondary);" id="delivNotesVal"></div>
+            </div>
+          </div>
+
+          <div class="form-grid" id="deliveryEditForm" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="editDelivName">Nombre completo</label>
+              <input type="text" id="editDelivName" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editDelivEmail">Correo electrónico</label>
+              <input type="email" id="editDelivEmail" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editDelivPhone">Teléfono</label>
+              <input type="text" id="editDelivPhone" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editDelivType">Tipo de envío</label>
+              <select id="editDelivType" class="form-input">
+                <option value="Entrega Residencial Express">Entrega Residencial Express</option>
+                <option value="Recoger en Dojang Central">Recoger en Dojang Central</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editDelivAddress">Dirección completa</label>
+              <input type="text" id="editDelivAddress" class="form-input" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editDelivNotes">Instrucciones de recepción</label>
+              <input type="text" id="editDelivNotes" class="form-input" />
+            </div>
+            <div class="form-group full">
+              <button type="button" id="saveDeliveryBtn" class="btn btn-primary btn-sm">GUARDAR DATOS DE ENTREGA</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- METODO DE PAGO CON TARJETA -->
+        <section class="checkout-card">
+          <div class="checkout-card-header">
+            <div class="checkout-card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+              </svg>
+              <div>
+                <h2>Método de Pago con Tarjeta</h2>
+                <p style="font-size: 0.78rem; color: var(--ink-muted);">Crédito o débito nacional e internacional</p>
+              </div>
+            </div>
+            <div style="font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-muted);">
+              VISA • MASTERCARD • AMEX
+            </div>
+          </div>
+
+          <form id="paymentForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <div class="form-label-row">
+                  <label class="form-label" for="cardNumber">NÚMERO DE TARJETA</label>
+                  <span class="form-hint">🔒 Cifrado SSL Activo</span>
+                </div>
+                <div class="input-wrapper">
+                  <span class="input-icon-left">💳</span>
+                  <input
+                    type="text"
+                    id="cardNumber"
+                    class="form-input with-icon"
+                    placeholder="4532 8920 1142 8821"
+                    inputmode="numeric"
+                    autocomplete="cc-number"
+                    maxlength="19"
+                    required
+                  />
+                  <span class="card-brand-pill" id="cardBrandPill">TARJETA</span>
+                </div>
+                <span class="field-error" id="cardNumberErr"></span>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="cardHolder">NOMBRE IMPRESO EN LA TARJETA</label>
+                <div class="input-wrapper">
+                  <span class="input-icon-left">👤</span>
+                  <input
+                    type="text"
+                    id="cardHolder"
+                    class="form-input with-icon"
+                    placeholder="CARLOS MENDOZA SILVA"
+                    autocomplete="cc-name"
+                    style="text-transform: uppercase;"
+                    required
+                  />
+                </div>
+                <span class="field-error" id="cardHolderErr"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cardExpiry">FECHA DE VENCIMIENTO</label>
+                <div class="input-wrapper">
+                  <span class="input-icon-left">📅</span>
+                  <input
+                    type="text"
+                    id="cardExpiry"
+                    class="form-input with-icon"
+                    placeholder="08 / 28"
+                    inputmode="numeric"
+                    autocomplete="cc-exp"
+                    maxlength="7"
+                    required
+                  />
+                </div>
+                <span class="field-error" id="cardExpiryErr"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label" for="cardCvv">CÓDIGO DE SEGURIDAD</label>
+                  <span style="font-size: 0.62rem; color: var(--ink-muted);">3 o 4 dígitos</span>
+                </div>
+                <div class="input-wrapper">
+                  <span class="input-icon-left">🔐</span>
+                  <input
+                    type="password"
+                    id="cardCvv"
+                    class="form-input with-icon"
+                    placeholder="•••"
+                    inputmode="numeric"
+                    autocomplete="cc-csc"
+                    maxlength="4"
+                    required
+                  />
+                </div>
+                <span class="field-error" id="cardCvvErr"></span>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" checked />
+              <span>Guardar tarjeta de forma segura para futuras adquisiciones de equipo y pagos de torneos en la tienda Lobos TKD.</span>
+            </label>
+
+            <button type="submit" id="payNowBtn" class="btn btn-crimson" style="width: 100%; padding: 16px;">
+              🔒 PAGAR AHORA ($0.00 MXN)
+            </button>
+
+            <div class="card-trust-grid">
+              <div class="card-trust-box">🛡️ TRANSACCIÓN CIFRADA</div>
+              <div class="card-trust-box">↺ DEVOLUCIÓN OFICIAL</div>
+              <div class="card-trust-box">✓ GARANTÍA LOBOS TKD</div>
+            </div>
+          </form>
+        </section>
+
+        <div class="checkout-card" style="padding: 16px 20px; display: flex; align-items: center; gap: 14px; font-size: 0.82rem; color: var(--ink-secondary);">
+          <span style="font-size: 1.3rem;">🥋</span>
+          <span>Todo el equipamiento deportivo despachado por Lobos TKD cuenta con homologación oficial para competiciones estatales, nacionales y torneos avalados por la Federación.</span>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: RESUMEN DEL PEDIDO -->
+      <aside>
+        <section class="checkout-card">
+          <div class="checkout-card-header" style="margin-bottom: 14px;">
+            <div>
+              <div class="eyebrow-text">DETALLE DE COMPRA</div>
+              <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin-top: 4px;">Resumen del Pedido</h2>
+            </div>
+            <span class="eyebrow-pill" id="summaryItemsCount">0 PRODUCTOS</span>
+          </div>
+
+          <div id="checkoutOrderItems"></div>
+
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+            <label class="form-label" for="couponInput">CUPÓN O MATRÍCULA LOBOS TKD</label>
+            <div class="coupon-row">
+              <input type="text" id="couponInput" class="form-input" style="height: 40px;" placeholder="Ej. LOBOS10" />
+              <button type="button" id="applyCouponBtn" class="btn btn-primary btn-sm">APLICAR</button>
+            </div>
+            <div class="coupon-msg" id="couponMessage"></div>
+          </div>
+
+          <div class="order-summary-totals">
+            <div class="summary-line">
+              <span id="sumSubtotalLabel">Subtotal</span>
+              <strong id="sumSubtotalVal">$0.00 MXN</strong>
+            </div>
+            <div class="summary-line free-highlight">
+              <span>Envío Express a Domicilio</span>
+              <strong id="sumShippingVal">GRATIS</strong>
+            </div>
+            <div class="summary-line">
+              <span>Descuento Especial</span>
+              <strong id="sumDiscountVal">-$0.00 MXN</strong>
+            </div>
+            <div class="summary-line">
+              <span>Impuestos incluidos (IVA 16%)</span>
+              <strong id="sumIvaVal">$0.00 MXN</strong>
+            </div>
+            <div class="summary-total-row">
+              <div>
+                <span>TOTAL A PAGAR</span>
+                <div style="font-size: 0.62rem; color: var(--ink-muted); letter-spacing: 0.1em;">MONTO FINAL</div>
+              </div>
+              <div style="text-align: right;">
+                <strong id="sumTotalVal">$0.00</strong>
+                <div style="font-size: 0.62rem; color: var(--ink-muted);">PESOS MEXICANOS (MXN)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="assist-box">
+          <h4>🎧 ¿NECESITAS ASISTENCIA INMEDIATA?</h4>
+          <p>
+            Contacta directamente al dojang o a la tienda vía WhatsApp al <strong>(55) 4123-8900</strong>.
+            Horario de atención: Lunes a Sábado de 6:00 AM a 9:30 PM.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© 2026 LOBOS TAE KWON DO &amp; PRO SHOP. TODOS LOS DERECHOS RESERVADOS.</span>
+        <div class="footer-legal-links">
+          <a href="index.html">INICIO</a>
+          <a href="tienda.html">VOLVER A LA TIENDA</a>
+          <a href="index.html#contacto">CONTACTO</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CONFIRMACION DE PAGO -->
+  <div class="modal-overlay" id="orderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog modal-dialog-sm" style="padding: 36px; text-align: center;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 14px;">
+        ✓
+      </div>
+      <div class="eyebrow-text" style="justify-content: center;">PAGO APROBADO CON ÉXITO</div>
+      <h2 id="confirmTitle" style="font-family: var(--font-serif); font-size: 2rem; margin-top: 8px;">¡Gracias por tu compra!</h2>
+      <p style="color: var(--ink-secondary); margin-top: 10px; font-size: 0.92rem;">
+        Tu equipamiento Lobos está siendo preparado en el Pro Shop. Hemos enviado el recibo digital a tu correo.
+      </p>
+
+      <div style="margin: 24px 0; text-align: left; background: var(--bg-page); border: 1px solid var(--border-subtle); padding: 18px; display: grid; gap: 8px; font-size: 0.85rem;">
+        <div><strong>Folio de Pedido:</strong> <span id="confirmFolio" style="color: var(--crimson); font-weight: 700;"></span></div>
+        <div><strong>Titular:</strong> <span id="confirmCustomer"></span></div>
+        <div><strong>Método de Pago:</strong> <span id="confirmCard"></span></div>
+        <div><strong>Entrega:</strong> <span id="confirmAddress"></span></div>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="tienda.html" class="btn btn-crimson">SEGUIR COMPRANDO</a>
+        <a href="index.html" class="btn btn-outline">VOLVER AL INICIO</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

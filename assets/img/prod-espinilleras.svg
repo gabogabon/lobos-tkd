@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#141417"/>
+  <ellipse cx="300" cy="368" rx="145" ry="20" fill="#000000" opacity="0.55"/>
+  <!-- Left Shin + Instep Guard -->
+  <g transform="rotate(-12 240 230)">
+    <rect x="200" y="95" width="76" height="205" rx="34" fill="#F8FAFC" stroke="#D4D4D8" stroke-width="3"/>
+    <rect x="214" y="120" width="48" height="145" rx="22" fill="#E4E4E7"/>
+    <path d="M198 282 L278 282 L292 342 C292 355, 198 355, 198 338 Z" fill="#A81217"/>
+    <rect x="195" y="148" width="86" height="16" rx="4" fill="#181818"/>
+    <rect x="195" y="230" width="86" height="16" rx="4" fill="#181818"/>
+  </g>
+  <!-- Right Shin + Instep Guard -->
+  <g transform="rotate(10 365 230)">
+    <rect x="325" y="100" width="76" height="205" rx="34" fill="#F8FAFC" stroke="#D4D4D8" stroke-width="3"/>
+    <rect x="339" y="125" width="48" height="145" rx="22" fill="#E4E4E7"/>
+    <path d="M323 287 L403 287 L417 347 C417 360, 323 360, 323 343 Z" fill="#A81217"/>
+    <rect x="320" y="153" width="86" height="16" rx="4" fill="#181818"/>
+    <rect x="320" y="235" width="86" height="16" rx="4" fill="#181818"/>
+  </g>
+</svg>

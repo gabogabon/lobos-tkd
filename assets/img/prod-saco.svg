@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#141416"/>
+  <!-- Chains -->
+  <line x1="300" y1="20" x2="260" y2="95" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="8 4"/>
+  <line x1="300" y1="20" x2="340" y2="95" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="8 4"/>
+  <!-- Heavy Bag -->
+  <rect x="235" y="95" width="130" height="295" rx="26" fill="#1F1F23" stroke="#3F3F46" stroke-width="3"/>
+  <rect x="235" y="145" width="130" height="65" fill="#A81217"/>
+  <text x="300" y="185" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="bold" font-size="22" letter-spacing="4">LOBOS</text>
+</svg>

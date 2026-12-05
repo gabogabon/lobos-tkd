@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#151518"/>
+  <!-- Case -->
+  <ellipse cx="300" cy="300" rx="140" ry="70" fill="#27272A" stroke="#3F3F46" stroke-width="3"/>
+  <!-- Mouthguard -->
+  <path d="M205 235 C205 145, 395 145, 395 235 C395 270, 355 280, 340 245 C325 210, 275 210, 260 245 C245 280, 205 270, 205 235 Z" fill="#A81217" stroke="#F8FAFC" stroke-width="4"/>
+  <path d="M235 215 C255 182, 345 182, 365 215" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+</svg>

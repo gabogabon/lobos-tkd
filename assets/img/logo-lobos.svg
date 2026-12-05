@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="16" fill="#FFFFFF"/>
+  <circle cx="60" cy="60" r="52" stroke="#181818" stroke-width="3.5" fill="#F8F6F2"/>
+  <circle cx="60" cy="60" r="45" stroke="#A81217" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Wolf Crest -->
+  <path d="M60 22L44 38L33 27L35 50L26 60L38 71L45 92L60 99L75 92L82 71L94 60L85 50L87 27L76 38L60 22Z" fill="#181818"/>
+  <path d="M60 28L49 41L39 34L41 53L34 61L44 69L50 86L60 92L70 86L76 69L86 61L79 53L81 34L71 41L60 28Z" fill="#2A2A2A"/>
+  <!-- Crimson Fang / Crest Accent -->
+  <path d="M60 36L52 51L60 66L68 51L60 36Z" fill="#A81217"/>
+  <path d="M44 54L53 58L47 64L44 54Z" fill="#FFFFFF"/>
+  <path d="M76 54L67 58L73 64L76 54Z" fill="#FFFFFF"/>
+  <path d="M51 74L60 84L69 74L60 78L51 74Z" fill="#A81217"/>
+</svg>

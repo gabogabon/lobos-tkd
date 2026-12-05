@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#16161A"/>
+  <!-- Kumite Gloves Pair -->
+  <rect x="145" y="120" width="130" height="190" rx="45" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="155" y="275" width="110" height="45" rx="8" fill="#181818"/>
+  <rect x="325" y="120" width="130" height="190" rx="45" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="335" y="275" width="110" height="45" rx="8" fill="#181818"/>
+  <path d="M275 190 C295 190, 295 235, 275 235" fill="#DC2626"/>
+  <path d="M325 190 C305 190, 305 235, 325 235" fill="#2563EB"/>
+</svg>

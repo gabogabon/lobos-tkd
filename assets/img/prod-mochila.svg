@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F2EFEA"/>
+  <ellipse cx="300" cy="392" rx="125" ry="18" fill="#181818" opacity="0.16"/>
+  <!-- Backpack Body -->
+  <rect x="195" y="88" width="210" height="290" rx="34" fill="#1E1E22"/>
+  <rect x="215" y="110" width="170" height="125" rx="18" fill="#2A2A30" stroke="#3F3F46" stroke-width="2"/>
+  <!-- Top Handle -->
+  <path d="M265 88 C265 62, 335 62, 335 88" stroke="#181818" stroke-width="12" stroke-linecap="round"/>
+  <!-- Crimson Tactical Mesh & Straps -->
+  <rect x="225" y="250" width="150" height="96" rx="14" fill="#A81217"/>
+  <line x1="225" y1="278" x2="375" y2="278" stroke="#181818" stroke-width="6"/>
+  <line x1="225" y1="312" x2="375" y2="312" stroke="#181818" stroke-width="6"/>
+  <!-- Wolf badge -->
+  <polygon points="300,136 282,162 300,188 318,162" fill="#A81217"/>
+  <text x="300" y="214" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="14" letter-spacing="3">LOBOS PRO</text>
+</svg>

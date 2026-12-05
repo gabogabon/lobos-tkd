@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#161619"/>
+  <ellipse cx="300" cy="390" rx="95" ry="14" fill="#000000" opacity="0.5"/>
+  <!-- Double Paddle Target -->
+  <path d="M250 110 C250 68, 350 68, 350 110 C350 142, 330 164, 330 190 C330 216, 355 232, 355 268 C355 304, 326 322, 314 330 L314 385 L286 385 L286 330 C274 322, 245 304, 245 268 C245 232, 270 216, 270 190 C270 164, 250 142, 250 110 Z" fill="#A81217" stroke="#7F1D1D" stroke-width="4"/>
+  <!-- Second layer behind -->
+  <path d="M262 104 C262 72, 344 72, 344 104" stroke="#F8FAFC" stroke-width="2" opacity="0.4"/>
+  <!-- Handle grip -->
+  <rect x="284" y="330" width="32" height="58" rx="6" fill="#181818"/>
+  <path d="M286 385 Q245 405 262 422" stroke="#181818" stroke-width="7" stroke-linecap="round"/>
+  <!-- Center Target Line -->
+  <circle cx="300" cy="122" r="24" stroke="#FFFFFF" stroke-width="2.5" opacity="0.45"/>
+  <circle cx="300" cy="268" r="28" stroke="#FFFFFF" stroke-width="2.5" opacity="0.45"/>
+</svg>

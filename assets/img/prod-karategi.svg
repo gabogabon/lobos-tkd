@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#17171A"/>
+  <!-- Folded Karate Gi -->
+  <path d="M180 95 L255 80 L300 175 L345 80 L420 95 L465 190 L405 215 L380 165 L380 365 L220 365 L220 165 L195 215 L135 190 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Crossover Lapel -->
+  <path d="M255 80 L335 235" stroke="#CBD5E1" stroke-width="14"/>
+  <path d="M345 80 L265 235" stroke="#E2E8F0" stroke-width="14"/>
+  <!-- Black Karate Belt -->
+  <rect x="212" y="232" width="176" height="22" rx="4" fill="#111111"/>
+  <path d="M295 254 L272 326 L290 330 L308 254 Z" fill="#111111"/>
+  <path d="M305 254 L334 322 L316 328 L294 254 Z" fill="#111111"/>
+  <circle cx="300" cy="243" r="14" fill="#181818" stroke="#A81217" stroke-width="2"/>
+</svg>

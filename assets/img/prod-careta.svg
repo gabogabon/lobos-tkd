@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <radialGradient id="sCareta" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#28282C"/>
+      <stop offset="100%" stop-color="#101013"/>
+    </radialGradient>
+    <linearGradient id="redHelm" x1="200" y1="80" x2="400" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="50%" stop-color="#A81217"/>
+      <stop offset="100%" stop-color="#5B090C"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#sCareta)"/>
+  <ellipse cx="300" cy="365" rx="115" ry="18" fill="#000000" opacity="0.5"/>
+  <!-- Headgear shell -->
+  <path d="M210 190 C210 105, 390 105, 390 190 L398 285 C398 320, 368 345, 342 345 L335 270 L265 270 L258 345 C232 345, 202 320, 202 285 Z" fill="url(#redHelm)"/>
+  <!-- Face opening -->
+  <path d="M242 185 C242 152, 358 152, 358 185 L350 260 C350 280, 250 280, 250 260 Z" fill="#18181B"/>
+  <!-- Chin strap -->
+  <path d="M258 320 Q300 356 342 320" stroke="#E4E4E7" stroke-width="10" stroke-linecap="round"/>
+  <!-- Ventilation holes & gloss -->
+  <ellipse cx="265" cy="128" rx="28" ry="10" fill="#FFFFFF" opacity="0.22" transform="rotate(-18 265 128)"/>
+  <circle cx="230" cy="245" r="9" fill="#18181B"/>
+  <circle cx="370" cy="245" r="9" fill="#18181B"/>
+  <ellipse cx="300" cy="116" rx="14" ry="6" fill="#18181B"/>
+</svg>

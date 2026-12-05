@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bgEx" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1712"/>
+      <stop offset="60%" stop-color="#35251A"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </linearGradient>
+    <radialGradient id="spotEx" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#E6B980" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#1E1712" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bgEx)"/>
+  <rect width="800" height="520" fill="url(#spotEx)"/>
+  <!-- Dojang wooden floor -->
+  <path d="M0 370 L800 370 L800 520 L0 520 Z" fill="#2A1D14"/>
+  <line x1="0" y1="395" x2="800" y2="395" stroke="#3D2B1F" stroke-width="2"/>
+  <line x1="0" y1="435" x2="800" y2="435" stroke="#3D2B1F" stroke-width="2"/>
+  <line x1="0" y1="480" x2="800" y2="480" stroke="#3D2B1F" stroke-width="2"/>
+  <!-- Korean calligraphy banner -->
+  <rect x="640" y="65" width="70" height="190" fill="#F8F6F2" opacity="0.14"/>
+  <rect x="90" y="65" width="70" height="190" fill="#F8F6F2" opacity="0.14"/>
+  <!-- Kneeling Student Silhouette -->
+  <circle cx="310" cy="245" r="26" fill="#E8D8C8" opacity="0.9"/>
+  <path d="M265 395 L280 282 C285 270 335 270 340 282 L355 395 Z" fill="#F5F3EE"/>
+  <path d="M292 275 L310 302 L328 275" stroke="#181818" stroke-width="6" fill="none"/>
+  <!-- Master tying black belt -->
+  <circle cx="485" cy="185" r="28" fill="#D5C2B0"/>
+  <path d="M430 395 L446 226 C454 212 522 212 530 226 L548 395 Z" fill="#181818"/>
+  <path d="M465 216 L488 250 L511 216" stroke="#A81217" stroke-width="5" fill="none"/>
+  <!-- Black Belt in hands -->
+  <path d="M325 322 Q400 302 446 318" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
+  <path d="M350 322 L338 355" stroke="#A81217" stroke-width="5" stroke-linecap="round"/>
+  <rect x="372" y="309" width="22" height="12" fill="#D4AF37" rx="2"/>
+  <text x="400" y="472" text-anchor="middle" fill="#E6D8C5" font-family="Georgia, serif" font-size="22" letter-spacing="4" opacity="0.85">EVALUACIÓN OFICIAL DAN • KUKKIWON</text>
+</svg>

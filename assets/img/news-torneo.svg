@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bgTor" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11141B"/>
+      <stop offset="55%" stop-color="#1C2331"/>
+      <stop offset="100%" stop-color="#0D0F14"/>
+    </linearGradient>
+    <radialGradient id="flashTor" cx="46%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#A81217" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#11141B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bgTor)"/>
+  <rect width="800" height="520" fill="url(#flashTor)"/>
+  <!-- Arena Ring Mat -->
+  <polygon points="80,380 720,380 780,500 20,500" fill="#1D4ED8" opacity="0.45"/>
+  <polygon points="150,395 650,395 690,480 110,480" fill="#A81217" opacity="0.55"/>
+  <!-- Left Athlete (Blue) -->
+  <circle cx="245" cy="215" r="24" fill="#2563EB"/>
+  <path d="M210 385 L228 248 L268 248 L286 385 Z" fill="#F8FAFC"/>
+  <rect x="224" y="256" width="48" height="62" rx="8" fill="#1D4ED8"/>
+  <!-- Right Athlete Flying Kick (Red) -->
+  <circle cx="535" cy="175" r="24" fill="#A81217"/>
+  <path d="M512 204 L555 204 L568 286 L504 286 Z" fill="#F8FAFC"/>
+  <rect x="506" y="212" width="54" height="56" rx="8" fill="#A81217"/>
+  <!-- Extended Kick -->
+  <path d="M510 250 L320 208" stroke="#F8FAFC" stroke-width="26" stroke-linecap="round"/>
+  <path d="M330 210 L292 202" stroke="#181818" stroke-width="18" stroke-linecap="round"/>
+  <!-- Impact burst -->
+  <circle cx="305" cy="206" r="28" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 5" opacity="0.8"/>
+  <text x="400" y="465" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" letter-spacing="4" opacity="0.9">COPA METROPOLITANA • KYORUGI</text>
+</svg>
