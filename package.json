@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/gabogabon/lobos-tkd#readme",
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "express": "^5.3.0"
   }
 }

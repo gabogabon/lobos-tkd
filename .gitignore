@@ -4,3 +4,6 @@ node_modules/
 .next/
 .DS_Store
 Thumbs.db
+lobos.db
+lobos.db-shm
+lobos.db-wal
