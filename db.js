@@ -45,7 +45,36 @@ function leerProductosDeDataJs() {
   const datos = sandbox.window.LOBOS_DATA || sandbox.LOBOS_DATA;
   return datos.PRODUCTS;
 }
+db.exec(`
+  CREATE TABLE IF NOT EXISTS pedidos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    folio TEXT,
+    nombre TEXT NOT NULL,
+    correo TEXT NOT NULL,
+    telefono TEXT,
+    tipo_envio TEXT,
+    direccion TEXT,
+    notas TEXT,
+    cupon TEXT,
+    subtotal REAL NOT NULL,
+    envio REAL NOT NULL,
+    descuento REAL NOT NULL,
+    total REAL NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'pendiente',
+    stripe_session_id TEXT,
+    creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
 
+  CREATE TABLE IF NOT EXISTS pedido_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pedido_id INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,
+    producto_id TEXT NOT NULL,
+    nombre TEXT NOT NULL,
+    talla TEXT NOT NULL,
+    cantidad INTEGER NOT NULL,
+    precio_unitario REAL NOT NULL
+  );
+`);
 const total = db.prepare("SELECT COUNT(*) AS n FROM productos").get().n;
 
 if (total === 0) {

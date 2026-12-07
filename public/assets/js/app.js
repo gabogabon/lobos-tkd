@@ -7,33 +7,15 @@
   const STORAGE_KEY_COUPON = "lobos_tkd_coupon_v1";
   const STORAGE_KEY_DELIVERY = "lobos_tkd_delivery_v1";
 
-  const DEFAULT_CART = [
-    {
-      id: "dobok-lobos-master",
-      name: "Dobok Lobos Competencia Master",
-      categoryLabel: "UNIFORMES • KYORUGI",
-      price: 1450,
-      size: "3 (160cm)",
-      qty: 1,
-      image: "assets/img/prod-dobok.jpg",
-    },
-    {
-      id: "peto-reversible-kyorugi",
-      name: "Peto Reversible de Combate Kyorugi",
-      categoryLabel: "PROTECCIONES • COMBATE",
-      price: 980,
-      size: "M",
-      qty: 1,
-      image: "assets/img/prod-peto.svg",
-    },
-  ];
+  const DEFAULT_CART = [];
 
   const DEFAULT_DELIVERY = {
     name: "Carlos Mendoza Silva",
     email: "carlos.mendoza@email.com",
     phone: "(55) 8923-4410",
     type: "Entrega Residencial Express",
-    address: "Calle Durango #245, Depto 402, Col. Roma Norte, Alcaldía Cuauhtémoc, CDMX, CP 06700",
+    address:
+      "Calle Durango #245, Depto 402, Col. Roma Norte, Alcaldía Cuauhtémoc, CDMX, CP 06700",
     notes: "Entregar en recepción del dojang o con personal de vigilancia.",
   };
 
@@ -97,7 +79,9 @@
   function saveCart(cart) {
     safeWrite(STORAGE_KEY_CART, cart);
     updateCartUI();
-    window.dispatchEvent(new CustomEvent("lobos:cart-updated", { detail: cart }));
+    window.dispatchEvent(
+      new CustomEvent("lobos:cart-updated", { detail: cart }),
+    );
   }
 
   function addToCart(item) {
@@ -143,10 +127,12 @@
   }
 
   function getTotals(cart = getCart()) {
-    const { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST } = window.LOBOS_DATA;
+    const { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST } =
+      window.LOBOS_DATA;
     const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
     const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
-    const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0;
+    const qualifiesFreeShipping =
+      subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0;
     const shipping = qualifiesFreeShipping ? 0 : STANDARD_SHIPPING_COST;
     return {
       subtotal,
@@ -217,9 +203,15 @@
     `;
     document.body.appendChild(wrapper);
 
-    document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
-    document.getElementById("cartBackdrop").addEventListener("click", closeCartDrawer);
-    document.getElementById("continueShoppingBtn").addEventListener("click", closeCartDrawer);
+    document
+      .getElementById("closeCartBtn")
+      .addEventListener("click", closeCartDrawer);
+    document
+      .getElementById("cartBackdrop")
+      .addEventListener("click", closeCartDrawer);
+    document
+      .getElementById("continueShoppingBtn")
+      .addEventListener("click", closeCartDrawer);
   }
 
   function openCartDrawer() {
@@ -252,13 +244,15 @@
     const drawer = document.getElementById("cartDrawer");
     if (!drawer) return;
 
-    document.getElementById("drawerCountLabel").textContent = `${totals.totalItems} ${
-      totals.totalItems === 1 ? "ARTÍCULO MARCIAL" : "ARTÍCULOS MARCIALES"
-    }`;
+    document.getElementById("drawerCountLabel").textContent =
+      `${totals.totalItems} ${
+        totals.totalItems === 1 ? "ARTÍCULO MARCIAL" : "ARTÍCULOS MARCIALES"
+      }`;
 
     const pct = Math.min(100, Math.round((totals.subtotal / threshold) * 100));
     document.getElementById("shippingProgressFill").style.width = `${pct}%`;
-    document.getElementById("shippingBarAmount").textContent = `${formatMXN(totals.subtotal)} / ${formatMXN(threshold)}`;
+    document.getElementById("shippingBarAmount").textContent =
+      `${formatMXN(totals.subtotal)} / ${formatMXN(threshold)}`;
 
     const msgEl = document.getElementById("shippingBarMsg");
     if (totals.subtotal === 0) {
@@ -308,7 +302,7 @@
               </div>
             </div>
           </div>
-        `
+        `,
         )
         .join("");
 
@@ -329,11 +323,13 @@
       container.innerHTML = itemsHTML + upsellHTML;
 
       container.querySelectorAll("[data-remove-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => removeItem(Number(btn.dataset.removeIdx)));
+        btn.addEventListener("click", () =>
+          removeItem(Number(btn.dataset.removeIdx)),
+        );
       });
       container.querySelectorAll("[data-qty-idx]").forEach((btn) => {
         btn.addEventListener("click", () =>
-          updateItemQty(Number(btn.dataset.qtyIdx), Number(btn.dataset.delta))
+          updateItemQty(Number(btn.dataset.qtyIdx), Number(btn.dataset.delta)),
         );
       });
       const upsellBtn = document.getElementById("addUpsellCintaBtn");
@@ -342,14 +338,16 @@
       }
     }
 
-    document.getElementById("drawerSubtotal").textContent = `${formatMXN(totals.subtotal)} MXN`;
+    document.getElementById("drawerSubtotal").textContent =
+      `${formatMXN(totals.subtotal)} MXN`;
     document.getElementById("drawerShipping").textContent =
       totals.subtotal === 0
         ? "$0 MXN"
         : totals.qualifiesFreeShipping
-        ? `GRATIS (COMPRA > ${formatMXN(threshold)})`
-        : `${formatMXN(totals.shipping)} MXN`;
-    document.getElementById("drawerTotal").textContent = `${formatMXN(totals.total)} MXN`;
+          ? `GRATIS (COMPRA > ${formatMXN(threshold)})`
+          : `${formatMXN(totals.shipping)} MXN`;
+    document.getElementById("drawerTotal").textContent =
+      `${formatMXN(totals.total)} MXN`;
 
     const checkoutBtn = document.getElementById("goToCheckoutBtn");
     if (cart.length === 0) {
