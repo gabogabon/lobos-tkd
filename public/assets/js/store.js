@@ -4,6 +4,7 @@
 
 (function () {
   const ITEMS_PER_PAGE = 8;
+  let PRODUCTS = [];
 
   let state = {
     search: "",
@@ -19,8 +20,9 @@
 
   function getFilteredProducts() {
     const query = state.search.trim().toLowerCase();
-    let list = window.LOBOS_DATA.PRODUCTS.filter((p) => {
-      const matchCat = state.category === "all" || p.category === state.category;
+    let list = PRODUCTS.filter((p) => {
+      const matchCat =
+        state.category === "all" || p.category === state.category;
       const matchSearch =
         !query ||
         p.name.toLowerCase().includes(query) ||
@@ -35,7 +37,10 @@
     } else if (state.sort === "price-desc") {
       list.sort((a, b) => b.price - a.price);
     } else if (state.sort === "newest") {
-      list.sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.popularity - a.popularity);
+      list.sort(
+        (a, b) =>
+          Number(b.isNew) - Number(a.isNew) || b.popularity - a.popularity,
+      );
     } else {
       list.sort((a, b) => b.popularity - a.popularity);
     }
@@ -66,17 +71,20 @@
           <button class="btn btn-primary btn-sm" id="resetFiltersBtn">MOSTRAR TODOS LOS PRODUCTOS</button>
         </div>
       `;
-      document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+      document
+        .getElementById("resetFiltersBtn")
+        .addEventListener("click", resetFilters);
     } else {
       grid.innerHTML = pageItems
         .map((p) => {
-          const chosenSize = state.selectedSizes[p.id] || p.defaultSize || p.sizes[0];
+          const chosenSize =
+            state.selectedSizes[p.id] || p.defaultSize || p.sizes[0];
           const sizesHTML = p.sizes
             .map(
               (sz) =>
                 `<button type="button" class="size-pill ${
                   sz === chosenSize ? "selected" : ""
-                }" data-card-size="${p.id}" data-size="${sz}">${sz}</button>`
+                }" data-card-size="${p.id}" data-size="${sz}">${sz}</button>`,
             )
             .join("");
 
@@ -123,14 +131,17 @@
       });
 
       grid.querySelectorAll("[data-open-detail]").forEach((el) => {
-        el.addEventListener("click", () => openProductModal(el.dataset.openDetail));
+        el.addEventListener("click", () =>
+          openProductModal(el.dataset.openDetail),
+        );
       });
 
       grid.querySelectorAll("[data-quick-add]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const prod = window.LOBOS_DATA.PRODUCTS.find((x) => x.id === btn.dataset.quickAdd);
+          const prod = PRODUCTS.find((x) => x.id === btn.dataset.quickAdd);
           if (!prod) return;
-          const sz = state.selectedSizes[prod.id] || prod.defaultSize || prod.sizes[0];
+          const sz =
+            state.selectedSizes[prod.id] || prod.defaultSize || prod.sizes[0];
           window.LOBOS_APP.addToCart({
             id: prod.id,
             name: prod.name,
@@ -190,20 +201,24 @@
   }
 
   function openProductModal(productId) {
-    const prod = window.LOBOS_DATA.PRODUCTS.find((p) => p.id === productId);
+    const prod = PRODUCTS.find((p) => p.id === productId);
     const modal = document.getElementById("productModal");
     if (!prod || !modal) return;
 
     activeModalProduct = prod;
     modalQty = 1;
-    modalSize = state.selectedSizes[prod.id] || prod.defaultSize || prod.sizes[0];
+    modalSize =
+      state.selectedSizes[prod.id] || prod.defaultSize || prod.sizes[0];
 
-    document.getElementById("detailBreadcrumb").textContent = `TIENDA / ${prod.categoryLabel} / ${prod.name}`;
+    document.getElementById("detailBreadcrumb").textContent =
+      `TIENDA / ${prod.categoryLabel} / ${prod.name}`;
     document.getElementById("detailTitle").textContent = prod.name;
-    document.getElementById("detailDiscipline").textContent = `Disciplina: ${prod.discipline}`;
-    document.getElementById("detailPrice").innerHTML = `${window.LOBOS_APP.formatMXN(
-      prod.price
-    )} <small>MXN • IVA incluido</small>`;
+    document.getElementById("detailDiscipline").textContent =
+      `Disciplina: ${prod.discipline}`;
+    document.getElementById("detailPrice").innerHTML =
+      `${window.LOBOS_APP.formatMXN(
+        prod.price,
+      )} <small>MXN • IVA incluido</small>`;
     document.getElementById("detailDesc").textContent = prod.description;
 
     document.getElementById("detailSpecs").innerHTML = prod.specs
@@ -221,13 +236,15 @@
         <button type="button" class="detail-thumb ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}">
           <img src="${imgUrl}" alt="${prod.name} vista ${idx + 1}">
         </button>
-      `
+      `,
       )
       .join("");
 
     thumbsContainer.querySelectorAll(".detail-thumb").forEach((btn) => {
       btn.addEventListener("click", () => {
-        thumbsContainer.querySelectorAll(".detail-thumb").forEach((b) => b.classList.remove("active"));
+        thumbsContainer
+          .querySelectorAll(".detail-thumb")
+          .forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         mainImg.src = prod.gallery[Number(btn.dataset.thumbIdx)];
       });
@@ -250,7 +267,7 @@
         <button type="button" class="detail-size-btn ${
           sz === modalSize ? "selected" : ""
         }" data-modal-size="${sz}">${sz}</button>
-      `
+      `,
       )
       .join("");
 
@@ -286,11 +303,37 @@
     renderProducts();
   }
 
+  async function cargarProductos() {
+    const grid = document.getElementById("productsGrid");
+    if (grid) grid.innerHTML = "<p>Cargando productos...</p>";
+    try {
+      const res = await fetch("/api/productos");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      PRODUCTS = await res.json();
+    } catch (err) {
+      console.error(err);
+      if (grid) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No pudimos cargar los productos</h3>
+            <p>Intenta de nuevo en unos minutos.</p>
+          </div>`;
+      }
+      return;
+    }
+    renderProducts();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     // Check URL query params for pre-selected category or search
     const params = new URLSearchParams(window.location.search);
     const catParam = params.get("cat");
-    if (catParam && ["all", "uniformes", "protecciones", "cinturones", "accesorios"].includes(catParam)) {
+    if (
+      catParam &&
+      ["all", "uniformes", "protecciones", "cinturones", "accesorios"].includes(
+        catParam,
+      )
+    ) {
       state.category = catParam;
       document.querySelectorAll("[data-cat-filter]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.catFilter === catParam);
@@ -303,7 +346,8 @@
       searchInput.addEventListener("input", () => {
         state.search = searchInput.value;
         state.page = 1;
-        if (clearBtn) clearBtn.classList.toggle("visible", state.search.length > 0);
+        if (clearBtn)
+          clearBtn.classList.toggle("visible", state.search.length > 0);
         renderProducts();
       });
     }
@@ -320,7 +364,9 @@
 
     document.querySelectorAll("[data-cat-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-cat-filter]").forEach((b) => b.classList.remove("active"));
+        document
+          .querySelectorAll("[data-cat-filter]")
+          .forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.category = btn.dataset.catFilter;
         state.page = 1;
@@ -359,35 +405,39 @@
       document.getElementById("detailQtyValue").textContent = modalQty;
     });
 
-    document.getElementById("detailAddCartBtn")?.addEventListener("click", () => {
-      if (!activeModalProduct) return;
-      window.LOBOS_APP.addToCart({
-        id: activeModalProduct.id,
-        name: activeModalProduct.name,
-        categoryLabel: activeModalProduct.categoryLabel,
-        price: activeModalProduct.price,
-        size: modalSize,
-        qty: modalQty,
-        image: activeModalProduct.image,
+    document
+      .getElementById("detailAddCartBtn")
+      ?.addEventListener("click", () => {
+        if (!activeModalProduct) return;
+        window.LOBOS_APP.addToCart({
+          id: activeModalProduct.id,
+          name: activeModalProduct.name,
+          categoryLabel: activeModalProduct.categoryLabel,
+          price: activeModalProduct.price,
+          size: modalSize,
+          qty: modalQty,
+          image: activeModalProduct.image,
+        });
+        closeProductModal();
+        window.LOBOS_APP.openCartDrawer();
       });
-      closeProductModal();
-      window.LOBOS_APP.openCartDrawer();
-    });
 
-    document.getElementById("detailBuyNowBtn")?.addEventListener("click", () => {
-      if (!activeModalProduct) return;
-      window.LOBOS_APP.addToCart({
-        id: activeModalProduct.id,
-        name: activeModalProduct.name,
-        categoryLabel: activeModalProduct.categoryLabel,
-        price: activeModalProduct.price,
-        size: modalSize,
-        qty: modalQty,
-        image: activeModalProduct.image,
+    document
+      .getElementById("detailBuyNowBtn")
+      ?.addEventListener("click", () => {
+        if (!activeModalProduct) return;
+        window.LOBOS_APP.addToCart({
+          id: activeModalProduct.id,
+          name: activeModalProduct.name,
+          categoryLabel: activeModalProduct.categoryLabel,
+          price: activeModalProduct.price,
+          size: modalSize,
+          qty: modalQty,
+          image: activeModalProduct.image,
+        });
+        window.location.href = "pago.html";
       });
-      window.location.href = "pago.html";
-    });
 
-    renderProducts();
+    cargarProductos();
   });
 })();

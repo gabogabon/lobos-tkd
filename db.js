@@ -1,5 +1,7 @@
 const Database = require("better-sqlite3");
 const path = require("path");
+const fs = require("fs");
+const vm = require("vm");
 
 const db = new Database(path.join(__dirname, "lobos.db"));
 db.pragma("journal_mode = WAL");
@@ -7,116 +9,83 @@ db.pragma("foreign_keys = ON");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS productos (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT PRIMARY KEY,
     nombre TEXT NOT NULL,
     categoria TEXT NOT NULL,
-    subcategoria TEXT,
+    categoria_label TEXT,
+    disciplina TEXT,
     descripcion TEXT,
-    precio INTEGER NOT NULL,
+    precio REAL NOT NULL,
     imagen TEXT,
+    galeria TEXT NOT NULL DEFAULT '[]',
+    specs TEXT NOT NULL DEFAULT '[]',
     etiqueta TEXT,
+    etiqueta_tipo TEXT,
+    es_nuevo INTEGER NOT NULL DEFAULT 0,
+    popularidad INTEGER NOT NULL DEFAULT 0,
+    talla_default TEXT,
     activo INTEGER NOT NULL DEFAULT 1
   );
 
   CREATE TABLE IF NOT EXISTS tallas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    producto_id INTEGER NOT NULL REFERENCES productos(id) ON DELETE CASCADE,
+    producto_id TEXT NOT NULL REFERENCES productos(id) ON DELETE CASCADE,
     talla TEXT NOT NULL,
-    stock INTEGER NOT NULL DEFAULT 0
+    stock INTEGER NOT NULL DEFAULT 10
   );
 `);
+
+// Lee los productos que ya tenías en public/assets/js/data.js
+function leerProductosDeDataJs() {
+  const ruta = path.join(__dirname, "public", "assets", "js", "data.js");
+  const codigo = fs.readFileSync(ruta, "utf8");
+  const sandbox = { window: {}, console };
+  vm.createContext(sandbox);
+  vm.runInContext(codigo, sandbox);
+  const datos = sandbox.window.LOBOS_DATA || sandbox.LOBOS_DATA;
+  return datos.PRODUCTS;
+}
 
 const total = db.prepare("SELECT COUNT(*) AS n FROM productos").get().n;
 
 if (total === 0) {
-  const ejemplos = [
-    [
-      "Dobok Lobos Competencia Master",
-      "uniformes",
-      "Kyorugi",
-      1450,
-      "WTF APROBADO",
-      ["00", "0", "1", "2", "3", "4", "5"],
-    ],
-    [
-      "Peto Reversible de Combate Kyorugi",
-      "protecciones",
-      "Combate",
-      980,
-      "BESTSELLER",
-      ["CH", "M", "G", "XG"],
-    ],
-    [
-      "Careta Oficial de Protección Shock-Absorb",
-      "protecciones",
-      "Seguridad",
-      750,
-      "WTF APROBADO",
-      ["CH", "M", "G"],
-    ],
-    [
-      "Cinta Negra Master Algodón Pesado 5cm",
-      "cinturones",
-      "Grados",
-      480,
-      "EDICIÓN MASTER",
-      ["280cm", "300cm", "320cm"],
-    ],
-    [
-      "Par de Espinilleras y Empeineras Pro Guard",
-      "protecciones",
-      "Miembros",
-      690,
-      "WTF APROBADO",
-      ["S", "M", "L"],
-    ],
-    [
-      "Guantillas de Combate Taekwondo WTF",
-      "protecciones",
-      "Guantes",
-      520,
-      "WTF APROBADO",
-      ["S", "M", "L", "XL"],
-    ],
-    [
-      "Palmeta / Raqueta Doble de Entrenamiento",
-      "accesorios",
-      "Pateo",
-      390,
-      "ENTRENAMIENTO",
-      ["Estándar"],
-    ],
-    [
-      "Mochila Maletín Táctico Dojang Pro",
-      "accesorios",
-      "Equipaje",
-      1120,
-      "NUEVO INGRESO",
-      ["Única"],
-    ],
-  ];
+  const productos = leerProductosDeDataJs();
 
-  const insertarProducto = db.prepare(
-    "INSERT INTO productos (nombre, categoria, subcategoria, precio, etiqueta) VALUES (?, ?, ?, ?, ?)",
-  );
+  const insertarProducto = db.prepare(`
+    INSERT INTO productos (id, nombre, categoria, categoria_label, disciplina, descripcion,
+      precio, imagen, galeria, specs, etiqueta, etiqueta_tipo, es_nuevo, popularidad, talla_default)
+    VALUES (@id, @nombre, @categoria, @categoria_label, @disciplina, @descripcion,
+      @precio, @imagen, @galeria, @specs, @etiqueta, @etiqueta_tipo, @es_nuevo, @popularidad, @talla_default)
+  `);
   const insertarTalla = db.prepare(
     "INSERT INTO tallas (producto_id, talla, stock) VALUES (?, ?, ?)",
   );
 
   db.transaction(() => {
-    for (const [nombre, cat, sub, precio, etiqueta, tallas] of ejemplos) {
-      const { lastInsertRowid } = insertarProducto.run(
-        nombre,
-        cat,
-        sub,
-        precio,
-        etiqueta,
-      );
-      for (const t of tallas) insertarTalla.run(lastInsertRowid, t, 10);
+    for (const p of productos) {
+      insertarProducto.run({
+        id: String(p.id),
+        nombre: p.name,
+        categoria: p.category,
+        categoria_label: p.categoryLabel ?? "",
+        disciplina: p.discipline ?? "",
+        descripcion: p.description ?? "",
+        precio: p.price,
+        imagen: p.image ?? "",
+        galeria: JSON.stringify(p.gallery || [p.image]),
+        specs: JSON.stringify(p.specs || []),
+        etiqueta: p.badge ?? "",
+        etiqueta_tipo: p.badgeType ?? "",
+        es_nuevo: p.isNew ? 1 : 0,
+        popularidad: p.popularity ?? 0,
+        talla_default: p.defaultSize ?? null,
+      });
+      for (const talla of p.sizes)
+        insertarTalla.run(String(p.id), String(talla), 10);
     }
   })();
 
-  console.log("Base de datos inicializada con productos de ejemplo");
+  console.log(`Base de datos inicializada con ${productos.length} productos`);
 }
 
 module.exports = db;
