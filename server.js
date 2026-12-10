@@ -149,12 +149,12 @@ app.post("/api/pedidos", (req, res) => {
 
     const cot = cotizar(items, cupon);
 
-    const crear = db.transaction(() => {
+    const registrar = db.transaction(() => {
       const { lastInsertRowid } = db
         .prepare(
           `
-        INSERT INTO pedidos (nombre, correo, telefono, tipo_envio, direccion, notas, cupon, subtotal, envio, descuento, total)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO pedidos (nombre, correo, telefono, tipo_envio, direccion, notas, cupon, subtotal, envio, descuento, total, estado)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pagado')
       `,
         )
         .run(
@@ -181,7 +181,12 @@ app.post("/api/pedidos", (req, res) => {
         INSERT INTO pedido_items (pedido_id, producto_id, nombre, talla, cantidad, precio_unitario)
         VALUES (?, ?, ?, ?, ?, ?)
       `);
-      for (const i of cot.items)
+      // Solo descuenta si todavía hay existencias suficientes
+      const descontar = db.prepare(
+        "UPDATE tallas SET stock = stock - ? WHERE producto_id = ? AND talla = ? AND stock >= ?",
+      );
+
+      for (const i of cot.items) {
         insertarItem.run(
           lastInsertRowid,
           i.id,
@@ -190,12 +195,26 @@ app.post("/api/pedidos", (req, res) => {
           i.qty,
           i.precio,
         );
-
-      return { id: lastInsertRowid, folio };
+        const r = descontar.run(i.qty, i.id, i.talla, i.qty);
+        if (r.changes !== 1) {
+          // Al lanzar el error, SQLite deshace todo el pedido
+          throw new Error(
+            `Sin existencias suficientes de ${i.nombre} (talla ${i.talla})`,
+          );
+        }
+      }
+      return folio;
     });
 
-    const pedido = crear();
-    res.status(201).json({ ...pedido, total: cot.total, estado: "pendiente" });
+    const folio = registrar();
+    res.status(201).json({
+      folio,
+      estado: "pagado",
+      total: cot.total,
+      subtotal: cot.subtotal,
+      descuento: cot.descuento,
+      envio: cot.envio,
+    });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
