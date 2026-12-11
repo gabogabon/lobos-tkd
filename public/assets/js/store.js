@@ -5,6 +5,11 @@
 (function () {
   const ITEMS_PER_PAGE = 8;
   let PRODUCTS = [];
+  function tallaDisponible(p) {
+    const hay = (sz) => !p.stock || p.stock[sz] > 0;
+    const elegida = state.selectedSizes[p.id] || p.defaultSize || p.sizes[0];
+    return hay(elegida) ? elegida : p.sizes.find(hay) || elegida;
+  }
 
   let state = {
     search: "",
@@ -77,15 +82,16 @@
     } else {
       grid.innerHTML = pageItems
         .map((p) => {
-          const chosenSize =
-            state.selectedSizes[p.id] || p.defaultSize || p.sizes[0];
+          const chosenSize = tallaDisponible(p);
           const sizesHTML = p.sizes
-            .map(
-              (sz) =>
-                `<button type="button" class="size-pill ${
-                  sz === chosenSize ? "selected" : ""
-                }" data-card-size="${p.id}" data-size="${sz}">${sz}</button>`,
-            )
+            .map((sz) => {
+              const agotada = p.stock && p.stock[sz] <= 0;
+              return `<button type="button" class="size-pill ${
+                sz === chosenSize ? "selected" : ""
+              } ${agotada ? "sold-out" : ""}" data-card-size="${p.id}" data-size="${sz}" ${
+                agotada ? "disabled" : ""
+              }>${sz}</button>`;
+            })
             .join("");
 
           return `
@@ -140,8 +146,7 @@
         btn.addEventListener("click", () => {
           const prod = PRODUCTS.find((x) => x.id === btn.dataset.quickAdd);
           if (!prod) return;
-          const sz =
-            state.selectedSizes[prod.id] || prod.defaultSize || prod.sizes[0];
+          const sz = tallaDisponible(prod);
           window.LOBOS_APP.addToCart({
             id: prod.id,
             name: prod.name,
@@ -207,8 +212,7 @@
 
     activeModalProduct = prod;
     modalQty = 1;
-    modalSize =
-      state.selectedSizes[prod.id] || prod.defaultSize || prod.sizes[0];
+    modalSize = tallaDisponible(prod);
 
     document.getElementById("detailBreadcrumb").textContent =
       `TIENDA / ${prod.categoryLabel} / ${prod.name}`;
@@ -262,13 +266,15 @@
     document.getElementById("detailSelectedSizeLabel").textContent = modalSize;
     const container = document.getElementById("detailSizesGrid");
     container.innerHTML = activeModalProduct.sizes
-      .map(
-        (sz) => `
-        <button type="button" class="detail-size-btn ${
+      .map((sz) => {
+        const agotada =
+          activeModalProduct.stock && activeModalProduct.stock[sz] <= 0;
+        return `<button type="button" class="detail-size-btn ${
           sz === modalSize ? "selected" : ""
-        }" data-modal-size="${sz}">${sz}</button>
-      `,
-      )
+        } ${agotada ? "sold-out" : ""}" data-modal-size="${sz}" ${
+          agotada ? "disabled" : ""
+        }>${sz}</button>`;
+      })
       .join("");
 
     container.querySelectorAll("[data-modal-size]").forEach((btn) => {

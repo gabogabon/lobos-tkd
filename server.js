@@ -105,7 +105,7 @@ function cotizar(itemsEntrada, cupon) {
     .trim()
     .toUpperCase();
   const porcentaje = COUPONS[codigo]?.rate || 0;
-  const descuento = Math.round(subtotal * porcentaje * 100) / 100;
+  const descuento = Math.round(subtotal * porcentaje);
   const envio = subtotal >= UMBRAL_ENVIO_GRATIS ? 0 : COSTO_ENVIO;
   const total = Math.round((subtotal - descuento + envio) * 100) / 100;
   const iva = Math.round((total - total / 1.16) * 100) / 100; // IVA incluido en el precio

@@ -4,8 +4,14 @@
 
 (function () {
   const COUPONS = {
-    LOBOS10: { rate: 0.1, label: "Cupón LOBOS10 verificado (10% descuento de matrícula aplicado)" },
-    DOJO15: { rate: 0.15, label: "Cupón DOJO15 verificado (15% descuento selección aplicada)" },
+    LOBOS10: {
+      rate: 0.1,
+      label: "Cupón LOBOS10 verificado (10% descuento de matrícula aplicado)",
+    },
+    DOJO15: {
+      rate: 0.15,
+      label: "Cupón DOJO15 verificado (15% descuento selección aplicada)",
+    },
   };
 
   let editingDelivery = false;
@@ -47,11 +53,13 @@
     const cart = window.LOBOS_APP.getCart();
     const totals = window.LOBOS_APP.getTotals(cart);
     const couponCode = window.LOBOS_APP.getCoupon();
-    const coupon = couponCode && COUPONS[couponCode] ? COUPONS[couponCode] : null;
+    const coupon =
+      couponCode && COUPONS[couponCode] ? COUPONS[couponCode] : null;
 
-    document.getElementById("summaryItemsCount").textContent = `${totals.totalItems} ${
-      totals.totalItems === 1 ? "PRODUCTO" : "PRODUCTOS"
-    }`;
+    document.getElementById("summaryItemsCount").textContent =
+      `${totals.totalItems} ${
+        totals.totalItems === 1 ? "PRODUCTO" : "PRODUCTOS"
+      }`;
 
     const itemsEl = document.getElementById("checkoutOrderItems");
     if (cart.length === 0) {
@@ -83,31 +91,36 @@
               </div>
             </div>
           </div>
-        `
+        `,
         )
         .join("");
     }
 
     const discount = coupon ? Math.round(totals.subtotal * coupon.rate) : 0;
-    const finalTotal = Math.max(0, totals.subtotal - discount + totals.shipping);
+    const finalTotal = Math.max(
+      0,
+      totals.subtotal - discount + totals.shipping,
+    );
     const ivaIncluded = finalTotal - finalTotal / 1.16;
 
-    document.getElementById("sumSubtotalLabel").textContent = `Subtotal (${totals.totalItems} ${
-      totals.totalItems === 1 ? "artículo" : "artículos"
-    })`;
-    document.getElementById("sumSubtotalVal").textContent = `${window.LOBOS_APP.formatMXN(
-      totals.subtotal,
-      2
-    )} MXN`;
+    document.getElementById("sumSubtotalLabel").textContent =
+      `Subtotal (${totals.totalItems} ${
+        totals.totalItems === 1 ? "artículo" : "artículos"
+      })`;
+    document.getElementById("sumSubtotalVal").textContent =
+      `${window.LOBOS_APP.formatMXN(totals.subtotal, 2)} MXN`;
     document.getElementById("sumShippingVal").textContent =
       totals.subtotal === 0
         ? "$0.00 MXN"
         : totals.shipping === 0
-        ? "GRATIS"
-        : `${window.LOBOS_APP.formatMXN(totals.shipping, 2)} MXN`;
-    document.getElementById("sumDiscountVal").textContent = `-${window.LOBOS_APP.formatMXN(discount, 2)} MXN`;
-    document.getElementById("sumIvaVal").textContent = `${window.LOBOS_APP.formatMXN(ivaIncluded, 2)} MXN`;
-    document.getElementById("sumTotalVal").textContent = window.LOBOS_APP.formatMXN(finalTotal, 2);
+          ? "GRATIS"
+          : `${window.LOBOS_APP.formatMXN(totals.shipping, 2)} MXN`;
+    document.getElementById("sumDiscountVal").textContent =
+      `-${window.LOBOS_APP.formatMXN(discount, 2)} MXN`;
+    document.getElementById("sumIvaVal").textContent =
+      `${window.LOBOS_APP.formatMXN(ivaIncluded, 2)} MXN`;
+    document.getElementById("sumTotalVal").textContent =
+      window.LOBOS_APP.formatMXN(finalTotal, 2);
 
     const payBtn = document.getElementById("payNowBtn");
     if (payBtn) {
@@ -158,9 +171,20 @@
   function validateCardForm() {
     let valid = true;
 
-    const cardDigits = document.getElementById("cardNumber").value.replace(/\D/g, "");
-    if (cardDigits.length < 15 || cardDigits.length > 16 || !luhnCheck(cardDigits)) {
-      setError("cardNumber", "cardNumberErr", true, "Ingresa un número de tarjeta válido (15 o 16 dígitos).");
+    const cardDigits = document
+      .getElementById("cardNumber")
+      .value.replace(/\D/g, "");
+    if (
+      cardDigits.length < 15 ||
+      cardDigits.length > 16 ||
+      !luhnCheck(cardDigits)
+    ) {
+      setError(
+        "cardNumber",
+        "cardNumberErr",
+        true,
+        "Ingresa un número de tarjeta válido (15 o 16 dígitos).",
+      );
       valid = false;
     } else {
       setError("cardNumber", "cardNumberErr", false);
@@ -168,7 +192,12 @@
 
     const holder = document.getElementById("cardHolder").value.trim();
     if (holder.length < 4) {
-      setError("cardHolder", "cardHolderErr", true, "Ingresa el nombre completo impreso en la tarjeta.");
+      setError(
+        "cardHolder",
+        "cardHolderErr",
+        true,
+        "Ingresa el nombre completo impreso en la tarjeta.",
+      );
       valid = false;
     } else {
       setError("cardHolder", "cardHolderErr", false);
@@ -182,10 +211,18 @@
       const yy = 2000 + parseInt(expMatch[2], 10);
       const now = new Date();
       const expDate = new Date(yy, mm, 0);
-      expValid = mm >= 1 && mm <= 12 && expDate >= new Date(now.getFullYear(), now.getMonth(), 1);
+      expValid =
+        mm >= 1 &&
+        mm <= 12 &&
+        expDate >= new Date(now.getFullYear(), now.getMonth(), 1);
     }
     if (!expValid) {
-      setError("cardExpiry", "cardExpiryErr", true, "Fecha inválida o vencida (usa formato MM / AA).");
+      setError(
+        "cardExpiry",
+        "cardExpiryErr",
+        true,
+        "Fecha inválida o vencida (usa formato MM / AA).",
+      );
       valid = false;
     } else {
       setError("cardExpiry", "cardExpiryErr", false);
@@ -193,7 +230,12 @@
 
     const cvv = document.getElementById("cardCvv").value.replace(/\D/g, "");
     if (cvv.length < 3 || cvv.length > 4) {
-      setError("cardCvv", "cardCvvErr", true, "Código de seguridad inválido (3 o 4 dígitos).");
+      setError(
+        "cardCvv",
+        "cardCvvErr",
+        true,
+        "Código de seguridad inválido (3 o 4 dígitos).",
+      );
       valid = false;
     } else {
       setError("cardCvv", "cardCvvErr", false);
@@ -208,28 +250,45 @@
 
     window.addEventListener("lobos:cart-updated", renderOrderSummary);
 
-    document.getElementById("toggleDeliveryEditBtn")?.addEventListener("click", () => {
-      editingDelivery = !editingDelivery;
-      renderDelivery();
-    });
+    document
+      .getElementById("toggleDeliveryEditBtn")
+      ?.addEventListener("click", () => {
+        editingDelivery = !editingDelivery;
+        renderDelivery();
+      });
 
-    document.getElementById("saveDeliveryBtn")?.addEventListener("click", () => {
-      const updated = {
-        name: document.getElementById("editDelivName").value.trim() || "Cliente Lobos",
-        email: document.getElementById("editDelivEmail").value.trim() || "cliente@lobostkd.mx",
-        phone: document.getElementById("editDelivPhone").value.trim() || "(55) 0000-0000",
-        type: document.getElementById("editDelivType").value,
-        address: document.getElementById("editDelivAddress").value.trim() || "Recoger en Dojang Central",
-        notes: document.getElementById("editDelivNotes").value.trim() || "Sin instrucciones adicionales",
-      };
-      window.LOBOS_APP.setDelivery(updated);
-      editingDelivery = false;
-      renderDelivery();
-      window.LOBOS_APP.showToast("Información de entrega actualizada.");
-    });
+    document
+      .getElementById("saveDeliveryBtn")
+      ?.addEventListener("click", () => {
+        const updated = {
+          name:
+            document.getElementById("editDelivName").value.trim() ||
+            "Cliente Lobos",
+          email:
+            document.getElementById("editDelivEmail").value.trim() ||
+            "cliente@lobostkd.mx",
+          phone:
+            document.getElementById("editDelivPhone").value.trim() ||
+            "(55) 0000-0000",
+          type: document.getElementById("editDelivType").value,
+          address:
+            document.getElementById("editDelivAddress").value.trim() ||
+            "Recoger en Dojang Central",
+          notes:
+            document.getElementById("editDelivNotes").value.trim() ||
+            "Sin instrucciones adicionales",
+        };
+        window.LOBOS_APP.setDelivery(updated);
+        editingDelivery = false;
+        renderDelivery();
+        window.LOBOS_APP.showToast("Información de entrega actualizada.");
+      });
 
     document.getElementById("applyCouponBtn")?.addEventListener("click", () => {
-      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const code = document
+        .getElementById("couponInput")
+        .value.trim()
+        .toUpperCase();
       const msgEl = document.getElementById("couponMessage");
       if (COUPONS[code]) {
         window.LOBOS_APP.setCoupon(code);
@@ -268,38 +327,69 @@
       cardCvvEl.value = cardCvvEl.value.replace(/\D/g, "").slice(0, 4);
     });
 
-    document.getElementById("paymentForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (window.LOBOS_APP.getCart().length === 0) {
-        window.LOBOS_APP.showToast("Agrega artículos al carrito antes de realizar el pago.");
-        return;
-      }
-      if (!validateCardForm()) return;
+    document
+      .getElementById("paymentForm")
+      ?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cart = window.LOBOS_APP.getCart();
+        if (cart.length === 0) {
+          window.LOBOS_APP.showToast(
+            "Agrega artículos al carrito antes de realizar el pago.",
+          );
+          return;
+        }
+        if (!validateCardForm()) return;
 
-      const payBtn = document.getElementById("payNowBtn");
-      const originalText = payBtn.textContent;
-      payBtn.disabled = true;
-      payBtn.textContent = "PROCESANDO TRANSACCIÓN SEGURA...";
+        const payBtn = document.getElementById("payNowBtn");
+        const originalText = payBtn.textContent;
+        payBtn.disabled = true;
+        payBtn.textContent = "PROCESANDO TRANSACCIÓN SEGURA...";
 
-      setTimeout(() => {
-        const folio = "LOB-2026-" + Math.floor(1000 + Math.random() * 9000);
         const d = window.LOBOS_APP.getDelivery();
         const digits = cardNumberEl.value.replace(/\D/g, "");
         const last4 = digits.slice(-4);
         const brand = detectCardBrand(digits);
 
-        document.getElementById("confirmFolio").textContent = folio;
-        document.getElementById("confirmCustomer").textContent = `${d.name} (${d.email})`;
-        document.getElementById("confirmCard").textContent = `${brand} terminación •••• ${last4}`;
-        document.getElementById("confirmAddress").textContent = `${d.type} — ${d.address}`;
+        try {
+          // Los datos de la tarjeta NO se envían: solo el carrito y los datos de entrega
+          const res = await fetch("/api/pedidos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: cart.map((i) => ({ id: i.id, size: i.size, qty: i.qty })),
+              cupon: window.LOBOS_APP.getCoupon(),
+              cliente: {
+                nombre: d.name,
+                correo: d.email,
+                telefono: d.phone,
+                tipo: d.type,
+                direccion: d.address,
+                notas: d.notes,
+              },
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok)
+            throw new Error(data.error || "No se pudo procesar el pedido");
 
-        window.LOBOS_APP.clearCart();
-        window.LOBOS_APP.setCoupon(null);
-        payBtn.textContent = originalText;
+          document.getElementById("confirmFolio").textContent = data.folio;
+          document.getElementById("confirmCustomer").textContent =
+            `${d.name} (${d.email})`;
+          document.getElementById("confirmCard").textContent =
+            `${brand} terminación •••• ${last4}`;
+          document.getElementById("confirmAddress").textContent =
+            `${d.type} — ${d.address}`;
 
-        document.getElementById("orderConfirmModal").classList.add("open");
-        document.body.style.overflow = "hidden";
-      }, 900);
-    });
+          window.LOBOS_APP.clearCart();
+          window.LOBOS_APP.setCoupon(null);
+
+          document.getElementById("orderConfirmModal").classList.add("open");
+          document.body.style.overflow = "hidden";
+        } catch (err) {
+          window.LOBOS_APP.showToast(err.message);
+          payBtn.disabled = false;
+          payBtn.textContent = originalText;
+        }
+      });
   });
 })();
