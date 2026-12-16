@@ -132,4 +132,4 @@ Las decisiones sobre el problema, los usuarios y cómo debía funcionar la soluc
 
 ## 11. Autor
 
-**Gabriel [Hernández Gallegos]** · Matrícula [26070002] · Tópicos Avanzados de Programación, Instituto Tecnológico de Ciudad Madero.
+**Gabriel Hernández Gallegos** · Matrícula 26070002 · Tópicos Avanzados de Programación, Instituto Tecnológico de Ciudad Madero.
